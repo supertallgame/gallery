@@ -1,0 +1,138 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --ink: #1c2420;
+  --paper: #f3efe6;
+  --wash: #e4ddd0;
+  --moss: #2f5d45;
+  --moss-deep: #1e3d2d;
+  --muted: #5f6b63;
+  --line: #cfc6b6;
+  --danger: #9b2c2c;
+  --glow: rgba(47, 93, 69, 0.18);
+
+  --background: 40 33% 93%;
+  --foreground: 150 14% 12%;
+  --card: 40 40% 96%;
+  --card-foreground: 150 14% 12%;
+  --popover: 40 40% 96%;
+  --popover-foreground: 150 14% 12%;
+  --primary: 148 32% 27%;
+  --primary-foreground: 40 40% 96%;
+  --secondary: 40 18% 88%;
+  --secondary-foreground: 150 14% 12%;
+  --muted-foreground: 150 8% 40%;
+  --accent: 40 18% 88%;
+  --accent-foreground: 150 14% 12%;
+  --destructive: 0 55% 39%;
+  --destructive-foreground: 40 40% 96%;
+  --border: 40 16% 76%;
+  --input: 40 16% 76%;
+  --ring: 148 32% 27%;
+  --radius: 0.4rem;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    background-color: var(--paper);
+    background-image:
+      radial-gradient(ellipse 90% 60% at 10% -10%, var(--glow), transparent 55%),
+      radial-gradient(ellipse 70% 50% at 100% 0%, rgba(28, 36, 32, 0.08), transparent 50%),
+      linear-gradient(180deg, #f7f3ea 0%, #ece6d9 48%, #e7e0d2 100%);
+    color: var(--ink);
+    min-height: 100vh;
+  }
+
+  img,
+  canvas,
+  picture,
+  svg,
+  video {
+    -webkit-user-drag: none;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  .gallery-protected-frame,
+  .gallery-protected-canvas,
+  .gallery-protected-shield {
+    -webkit-user-drag: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+  }
+
+  .gallery-print-lock .gallery-protected-frame,
+  .gallery-print-lock .gallery-protected-canvas,
+  .gallery-print-lock canvas {
+    visibility: hidden !important;
+  }
+}
+
+@keyframes fadeRise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes drift {
+  from {
+    transform: scale(1.05) translate3d(0, 0, 0);
+  }
+  to {
+    transform: scale(1.12) translate3d(-1.5%, 1%, 0);
+  }
+}
+
+@layer components {
+  /**
+   * Page body under device chrome:
+   * phone = top bar + bottom tabs; iPad = left rail; desktop = classic header.
+   */
+  .site-content {
+    @apply px-4 pb-[calc(5.75rem+env(safe-area-inset-bottom))] pt-[4.75rem];
+    @apply pad:ml-56 pad:px-7 pad:pb-14 pad:pt-8;
+    /* Desktop header is in document flow — only a little top gap is needed. */
+    @apply desk:ml-0 desk:px-8 desk:pb-20 desk:pt-8;
+  }
+
+  .site-hero {
+    @apply pb-[calc(5.5rem+env(safe-area-inset-bottom))] pt-[4.5rem];
+    @apply pad:ml-56 pad:pb-12 pad:pt-6;
+    @apply desk:ml-0 desk:pb-0 desk:pt-0;
+  }
+
+  .gallery-masonry {
+    @apply columns-1 gap-5;
+    @apply pad:columns-2 pad:gap-6;
+    @apply desk:columns-3 desk:gap-4;
+  }
+
+  .touch-field {
+    @apply min-h-11 text-base;
+  }
+}
